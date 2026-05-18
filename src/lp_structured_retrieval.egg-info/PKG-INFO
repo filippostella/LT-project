@@ -1,0 +1,33 @@
+Metadata-Version: 2.4
+Name: lp-structured-retrieval
+Version: 0.1.0
+Summary: Baseline and structured encoders for semantic retrieval
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+
+# LP Structured Retrieval
+
+PyTorch implementation for:
+- Baseline encoder-only Transformer
+- Structured encoder with token matrices for attention and retrieval
+
+## Quick start
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Training
+
+```bash
+bash scripts/run_train_mlm_baseline.sh
+bash scripts/run_train_mlm_structured.sh
+```
+
+## Testing
+
+```bash
+pytest -q
+```

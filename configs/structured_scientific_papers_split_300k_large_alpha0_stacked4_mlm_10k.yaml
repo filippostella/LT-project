@@ -1,0 +1,57 @@
+model:
+  model_type: structured
+  vocab_size: 30522
+  max_position_embeddings: 256
+  dropout: 0.1
+  d_model: 256
+  num_heads: 8
+  num_layers: 8
+  d_ff: 1024
+  d_s: 64
+  d_v: 128
+  alpha: 0.0
+  householder_eps: 1.0e-06
+  d_readout: 256
+  retrieval_lambda: 0.0
+  structured_num_attention_sublayers: 4
+  structured_ffn_after_every: 2
+data:
+  tokenizer_name: bert-base-uncased
+  train_path: data/processed/scientific_papers_split_300k/mlm_train_300k.jsonl
+  valid_path: ''
+  retrieval_train_path: ''
+  retrieval_eval_path: ''
+  max_sequence_length: 256
+  num_workers: 2
+  pad_to_multiple_of: 8
+  mlm_probability: 0.15
+  mask_replace_prob: 0.8
+  random_replace_prob: 0.1
+training:
+  stage: mlm
+  output_dir: outputs
+  run_name: structured_scientific_papers_split_300k_large_alpha0_stacked4_mlm_10k
+  per_device_batch_size: 16
+  grad_accum_steps: 2
+  max_steps: 10000
+  save_steps: 1000
+  log_steps: 100
+  eval_steps: 1000
+  lr: 0.0003
+  weight_decay: 0.01
+  warmup_steps: 500
+  max_grad_norm: 1.0
+  temperature: 0.05
+  precision: auto
+  use_activation_checkpointing: false
+  resume_from: ''
+  seed: 42
+evaluation:
+  query_path: data/processed/scientific_papers_split/queries.jsonl
+  corpus_path: data/processed/scientific_papers_split/corpus.jsonl
+  qrels_path: data/processed/scientific_papers_split/qrels.tsv
+  batch_size: 64
+  recall_ks:
+  - 1
+  - 5
+  - 10

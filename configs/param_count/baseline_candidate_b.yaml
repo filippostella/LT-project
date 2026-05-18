@@ -1,0 +1,35 @@
+model:
+  model_type: baseline
+  vocab_size: 30522
+  max_position_embeddings: 256
+  dropout: 0.1
+  d_model: 256
+  num_heads: 8
+  num_layers: 16
+  d_ff: 1024
+
+data:
+  tokenizer_name: bert-base-uncased
+  max_sequence_length: 256
+  num_workers: 0
+  pad_to_multiple_of: 8
+
+training:
+  stage: contrastive
+  output_dir: outputs
+  run_name: param_count
+  per_device_batch_size: 1
+  grad_accum_steps: 1
+  max_steps: 1
+  save_steps: 1
+  log_steps: 1
+  eval_steps: 1
+  lr: 1.0e-4
+  weight_decay: 0.01
+  warmup_steps: 0
+  max_grad_norm: 1.0
+  temperature: 0.1
+  precision: fp32
+  use_activation_checkpointing: false
+  resume_from: ""
+  seed: 42

@@ -1,0 +1,36 @@
+model:
+  model_type: baseline
+  vocab_size: 30522
+  max_position_embeddings: 256
+  dropout: 0.1
+  d_model: 128
+  num_heads: 4
+  num_layers: 4
+  d_ff: 512
+
+data:
+  tokenizer_name: bert-base-uncased
+  retrieval_train_path: data/processed/scifact/contrastive_train.jsonl
+  max_sequence_length: 128
+  num_workers: 0
+  pad_to_multiple_of: 8
+
+training:
+  stage: contrastive
+  output_dir: outputs
+  run_name: scifact_small
+  per_device_batch_size: 8
+  grad_accum_steps: 1
+  max_steps: 200
+  save_steps: 100
+  log_steps: 10
+  eval_steps: 100
+  lr: 1.0e-4
+  weight_decay: 0.01
+  warmup_steps: 20
+  max_grad_norm: 1.0
+  temperature: 0.1
+  precision: auto
+  use_activation_checkpointing: false
+  resume_from: ""
+  seed: 42

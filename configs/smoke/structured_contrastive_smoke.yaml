@@ -1,0 +1,45 @@
+model:
+  model_type: structured
+  vocab_size: 30522
+  max_position_embeddings: 64
+  d_model: 32
+  num_layers: 2
+  d_ff: 64
+  dropout: 0.1
+  d_s: 8
+  d_v: 16
+  alpha: 0.5
+  householder_eps: 1.0e-6
+  d_readout: 32
+  retrieval_lambda: 0.5
+
+data:
+  tokenizer_name: bert-base-uncased
+  retrieval_train_path: data/mock/retrieval_train.jsonl
+  max_sequence_length: 32
+  num_workers: 0
+  pad_to_multiple_of: 8
+
+training:
+  stage: contrastive
+  output_dir: outputs
+  run_name: structured_contrastive_smoke
+  per_device_batch_size: 2
+  grad_accum_steps: 1
+  max_steps: 3
+  save_steps: 2
+  log_steps: 1
+  eval_steps: 2
+  lr: 1.0e-4
+  weight_decay: 0.01
+  warmup_steps: 1
+  max_grad_norm: 1.0
+  temperature: 0.05
+  precision: fp32
+  use_activation_checkpointing: false
+  resume_from: ""
+  seed: 42
+
+evaluation:
+  batch_size: 4
+  recall_ks: [1, 5, 10]

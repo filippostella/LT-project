@@ -1,0 +1,44 @@
+model:
+  model_type: structured
+  vocab_size: 30522
+  max_position_embeddings: 256
+  d_model: 192
+  num_layers: 6
+  d_ff: 768
+  dropout: 0.1
+  d_s: 48
+  d_v: 96
+  alpha: 0.5
+  householder_eps: 1.0e-6
+  d_readout: 192
+  retrieval_lambda: 0.5
+
+data:
+  tokenizer_name: bert-base-uncased
+  retrieval_train_path: data/retrieval_train.jsonl
+  max_sequence_length: 256
+  num_workers: 2
+  pad_to_multiple_of: 8
+
+training:
+  stage: contrastive
+  output_dir: outputs
+  run_name: structured_contrastive
+  per_device_batch_size: 16
+  grad_accum_steps: 2
+  max_steps: 20000
+  save_steps: 2000
+  log_steps: 100
+  eval_steps: 2000
+  lr: 1.0e-4
+  weight_decay: 0.01
+  warmup_steps: 1000
+  max_grad_norm: 1.0
+  temperature: 0.05
+  precision: auto
+  use_activation_checkpointing: false
+  resume_from: ""
+  seed: 42
+
+evaluation:
+  recall_ks: [1, 5, 10]

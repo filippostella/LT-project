@@ -1,0 +1,36 @@
+model:
+  model_type: structured
+  vocab_size: 30522
+  max_position_embeddings: 256
+  dropout: 0.1
+
+  d_model: 128
+  num_heads: 4
+  num_layers: 4
+  d_ff: 512
+
+  d_s: 32
+  d_v: 64
+  alpha: 0.5
+  householder_eps: 1.0e-6
+  d_readout: 128
+  retrieval_lambda: 0.5
+
+data:
+  tokenizer_name: bert-base-uncased
+  max_sequence_length: 128
+  num_workers: 0
+  pad_to_multiple_of: 8
+
+training:
+  output_dir: outputs
+  run_name: structured_eval_scifact_small
+
+evaluation:
+  query_path: data/processed/scifact/queries.jsonl
+  corpus_path: data/processed/scifact/corpus.jsonl
+  qrels_path: data/processed/scifact/qrels_test.tsv
+  batch_size: 16
+  recall_ks: [1, 5, 10]
+  #remember to change to default for standard u,M retrieval
+  structured_eval_mode: default
